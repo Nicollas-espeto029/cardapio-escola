@@ -1,0 +1,225 @@
+/* ===== Geral ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f5f0e1; /* bege claro */
+  color: #333;
+}
+
+header {
+  background: #e53935; /* vermelho */
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+main {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ===== Cardápio ===== */
+#menu-section {
+  flex: 2;
+  min-width: 300px;
+}
+
+#menu-section h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #e53935; /* vermelho */
+}
+
+#menu-section .controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+#menu-section input,
+#menu-section select {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  transition: all 0.3s;
+}
+
+#menu-section input:focus,
+#menu-section select:focus {
+  border-color: #e53935;
+  box-shadow: 0 0 5px rgba(229,57,53,0.5);
+  outline: none;
+}
+
+#menu div {
+  border-radius: 12px;
+  margin: 0.5rem 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 120px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+#menu div::before {
+  content: "";
+  position: absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.35);
+  z-index: 0;
+  border-radius: 12px;
+}
+
+#menu div span {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.3rem;
+}
+
+#menu div button {
+  width: fit-content;
+  padding: 0.4rem 0.8rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  border: none;
+  background: #e53935;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+  align-self: flex-start;
+}
+
+#menu div button:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+
+/* ===== Gestão de pratos e estoque ===== */
+#manage-section {
+  flex: 1;
+  min-width: 280px;
+  background: #fff; /* branco */
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+#manage-section h2 {
+  margin-top: 0;
+  color: #e53935; /* vermelho */
+}
+
+#manage-section input,
+#manage-section select,
+#manage-section button {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+#manage-section input:focus,
+#manage-section select:focus {
+  border-color: #e53935;
+  box-shadow: 0 0 5px rgba(229,57,53,0.3);
+  outline: none;
+}
+
+#manage-section button {
+  background: #e53935;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: all 0.3s;
+}
+
+#manage-section button:hover {
+  background: #c62828;
+  transform: translateY(-2px);
+}
+
+/* Estoque */
+#product-list {
+  list-style: none;
+  padding: 0;
+}
+
+#product-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #f5f0e1; /* bege */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#product-list button {
+  margin-left: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+#product-list button:first-child {
+  background-color: #e53935;
+  color: white;
+}
+
+#product-list button:first-child:hover {
+  background-color: #c62828;
+}
+
+#product-list button:last-child {
+  background-color: #e53935;
+  color: white;
+}
+
+#product-list button:last-child:hover {
+  background-color: #c62828;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+  }
+
+  #menu-section, #manage-section {
+    min-width: 100%;
+  }
+
+  #menu-section .controls {
+    flex-direction: column;
+  }
+}
